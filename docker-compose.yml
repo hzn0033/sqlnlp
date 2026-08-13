@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  postgres-ai:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: analyticsdb
+      POSTGRES_USER: analytics_user
+      POSTGRES_PASSWORD: analytics_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_ai:/var/lib/postgresql/data
+
+volumes:
+  pgdata_ai:
